@@ -12,14 +12,9 @@ public class OpenAIService {
     private static final String OPENAI_URL = "https://api.openai.com/v1/responses";
     
     // 🔴 PUT YOUR OPENAI KEY HERE
-    private static final String OPENAI_API_KEY = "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";
+    private static final String OPENAI_API_KEY = "";
 
-    // 🔴 BEST PRACTICE: ENV VARIABLE USE KAR
-    // setx OPENAI_API_KEY "sk-proj-XXXX"
-    //private static final String OPENAI_API_KEY = System.getenv("OPENAI_API_KEY");
-    
-    
-
+  
     public static String generateTestCase(String steps) {
 
         try {
