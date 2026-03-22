@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="2" passed="1" failed="1" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-03-22T16:47:17 IST" name="Surefire suite" finished-at="2026-03-22T16:50:43 IST" duration-ms="206677">
+    <groups>
+    </groups>
+    <test started-at="2026-03-22T16:47:17 IST" name="Surefire test" finished-at="2026-03-22T16:50:43 IST" duration-ms="206677">
+      <class name="tests.NTBLeadJourneyRejectTest">
+        <test-method is-config="true" signature="initSuite()[pri:0, instance:tests.NTBLeadJourneyRejectTest@a9cd3b1]" started-at="2026-03-22T16:47:17 IST" name="initSuite" finished-at="2026-03-22T16:47:17 IST" duration-ms="17" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- initSuite -->
+        <test-method is-config="true" signature="setupClass()[pri:0, instance:tests.NTBLeadJourneyRejectTest@a9cd3b1]" started-at="2026-03-22T16:47:17 IST" name="setupClass" finished-at="2026-03-22T16:47:21 IST" duration-ms="4451" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setupClass -->
+        <test-method is-config="true" signature="startExtent(java.lang.reflect.Method)[pri:0, instance:tests.NTBLeadJourneyRejectTest@a9cd3b1]" started-at="2026-03-22T16:47:23 IST" name="startExtent" finished-at="2026-03-22T16:47:24 IST" duration-ms="287" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[public void tests.NTBLeadJourneyRejectTest.leadTest_Reject(java.lang.String,java.lang.String) throws java.lang.InterruptedException]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- startExtent -->
+        <test-method signature="leadTest_Reject(java.lang.String,java.lang.String)[pri:0, instance:tests.NTBLeadJourneyRejectTest@a9cd3b1]" started-at="2026-03-22T16:47:24 IST" name="leadTest_Reject" data-provider="LoginData" finished-at="2026-03-22T16:48:55 IST" duration-ms="91048" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[100621]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[acid_qa]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- leadTest_Reject -->
+        <test-method is-config="true" signature="captureResult(org.testng.ITestResult)[pri:0, instance:tests.NTBLeadJourneyRejectTest@a9cd3b1]" started-at="2026-03-22T16:48:55 IST" name="captureResult" finished-at="2026-03-22T16:48:55 IST" duration-ms="154" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[TestResult name=leadTest_Reject status=SUCCESS method=NTBLeadJourneyRejectTest.leadTest_Reject(java.lang.String,java.lang.String)[pri:0, instance:tests.NTBLeadJourneyRejectTest@a9cd3b1] output={null}]]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- captureResult -->
+        <test-method is-config="true" signature="tearDownClass()[pri:0, instance:tests.NTBLeadJourneyRejectTest@a9cd3b1]" started-at="2026-03-22T16:48:55 IST" name="tearDownClass" finished-at="2026-03-22T16:48:55 IST" duration-ms="353" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDownClass -->
+        <test-method is-config="true" signature="sendAutomationReport()[pri:0, instance:tests.NTBLeadJourneyRejectTest@a9cd3b1]" started-at="2026-03-22T16:50:43 IST" name="sendAutomationReport" finished-at="2026-03-22T16:50:44 IST" duration-ms="527" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- sendAutomationReport -->
+      </class> <!-- tests.NTBLeadJourneyRejectTest -->
+      <class name="tests.NTBLeadJourneyTest">
+        <test-method is-config="true" signature="setupClass()[pri:0, instance:tests.NTBLeadJourneyTest@6580cfdd]" started-at="2026-03-22T16:48:55 IST" name="setupClass" finished-at="2026-03-22T16:48:58 IST" duration-ms="2366" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setupClass -->
+        <test-method signature="leadTest(java.lang.String,java.lang.String)[pri:0, instance:tests.NTBLeadJourneyTest@6580cfdd]" started-at="2026-03-22T16:48:58 IST" name="leadTest" data-provider="LoginData" finished-at="2026-03-22T16:50:43 IST" duration-ms="105179" status="FAIL">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[100621]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[acid_qa]]>
+              </value>
+            </param>
+          </params>
+          <exception class="org.openqa.selenium.ElementClickInterceptedException">
+            <message>
+              <![CDATA[element click intercepted: Element <input type="text" name="cust_48" class="textbox field__item" maxlength="100" data-autoid="cust_48_ctrl" value=""> is not clickable at point (490, 63). Other element would receive the click: <div class="header bg-header-bg flex items-center wt--100 fixed top-0 left-0">...</div>
+  (Session info: chrome=146.0.7680.80)
+Build info: version: '4.22.0', revision: 'c5f3146703*'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '21.0.9'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [20d19a307bff8e97c9b59f42bd19bf45, clickElement {id=f.822D3D4BADA5BBE4E50932E074CA3840.d.61F3B983AB861EBF6AE24B0C00EA7C7E.e.1163}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 146.0.7680.80, chrome: {chromedriverVersion: 146.0.7680.153 (85fd829a1b2..., userDataDir: C:\Users\DEEPAK~1.VER\AppDa...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:63547}, goog:processID: 27512, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:63547/devtoo..., se:cdpVersion: 146.0.7680.80, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Element: [[ChromeDriver: chrome on windows (20d19a307bff8e97c9b59f42bd19bf45)] -> name: cust_48]
+Session ID: 20d19a307bff8e97c9b59f42bd19bf45]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[org.openqa.selenium.ElementClickInterceptedException: element click intercepted: Element <input type="text" name="cust_48" class="textbox field__item" maxlength="100" data-autoid="cust_48_ctrl" value=""> is not clickable at point (490, 63). Other element would receive the click: <div class="header bg-header-bg flex items-center wt--100 fixed top-0 left-0">...</div>
+  (Session info: chrome=146.0.7680.80)
+Build info: version: '4.22.0', revision: 'c5f3146703*'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '21.0.9'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [20d19a307bff8e97c9b59f42bd19bf45, clickElement {id=f.822D3D4BADA5BBE4E50932E074CA3840.d.61F3B983AB861EBF6AE24B0C00EA7C7E.e.1163}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 146.0.7680.80, chrome: {chromedriverVersion: 146.0.7680.153 (85fd829a1b2..., userDataDir: C:\Users\DEEPAK~1.VER\AppDa...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:63547}, goog:processID: 27512, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:63547/devtoo..., se:cdpVersion: 146.0.7680.80, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Element: [[ChromeDriver: chrome on windows (20d19a307bff8e97c9b59f42bd19bf45)] -> name: cust_48]
+Session ID: 20d19a307bff8e97c9b59f42bd19bf45
+at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62)
+at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502)
+at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:486)
+at org.openqa.selenium.remote.ErrorCodec.decode(ErrorCodec.java:167)
+at org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:138)
+at org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:50)
+at org.openqa.selenium.remote.HttpCommandExecutor.execute(HttpCommandExecutor.java:190)
+at org.openqa.selenium.remote.service.DriverCommandExecutor.invokeExecute(DriverCommandExecutor.java:216)
+at org.openqa.selenium.remote.service.DriverCommandExecutor.execute(DriverCommandExecutor.java:174)
+at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:518)
+at org.openqa.selenium.remote.RemoteWebElement.execute(RemoteWebElement.java:223)
+at org.openqa.selenium.remote.RemoteWebElement.click(RemoteWebElement.java:76)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.openqa.selenium.support.pagefactory.internal.LocatingElementHandler.invoke(LocatingElementHandler.java:51)
+at jdk.proxy2/jdk.proxy2.$Proxy19.click(Unknown Source)
+at pages.Doccollectionpage.Doccolctionpage(Doccollectionpage.java:410)
+at tests.NTBLeadJourneyTest.leadTest(NTBLeadJourneyTest.java:90)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:151)
+at org.apache.maven.surefire.testng.TestNGDirectoryTestSuite.executeMulti(TestNGDirectoryTestSuite.java:192)
+at org.apache.maven.surefire.testng.TestNGDirectoryTestSuite.execute(TestNGDirectoryTestSuite.java:93)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:155)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:456)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:169)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:595)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:581)
+]]>
+            </full-stacktrace>
+          </exception> <!-- org.openqa.selenium.ElementClickInterceptedException -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- leadTest -->
+        <test-method is-config="true" signature="startExtent(java.lang.reflect.Method)[pri:0, instance:tests.NTBLeadJourneyTest@6580cfdd]" started-at="2026-03-22T16:48:58 IST" name="startExtent" finished-at="2026-03-22T16:48:58 IST" duration-ms="0" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[public void tests.NTBLeadJourneyTest.leadTest(java.lang.String,java.lang.String) throws java.lang.InterruptedException]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- startExtent -->
+        <test-method is-config="true" signature="captureResult(org.testng.ITestResult)[pri:0, instance:tests.NTBLeadJourneyTest@6580cfdd]" started-at="2026-03-22T16:50:43 IST" name="captureResult" finished-at="2026-03-22T16:50:43 IST" duration-ms="110" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[TestResult name=leadTest status=FAILURE method=NTBLeadJourneyTest.leadTest(java.lang.String,java.lang.String)[pri:0, instance:tests.NTBLeadJourneyTest@6580cfdd] output={null}]]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- captureResult -->
+        <test-method is-config="true" signature="tearDownClass()[pri:0, instance:tests.NTBLeadJourneyTest@6580cfdd]" started-at="2026-03-22T16:50:43 IST" name="tearDownClass" finished-at="2026-03-22T16:50:43 IST" duration-ms="421" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDownClass -->
+      </class> <!-- tests.NTBLeadJourneyTest -->
+    </test> <!-- Surefire test -->
+  </suite> <!-- Surefire suite -->
+</testng-results>

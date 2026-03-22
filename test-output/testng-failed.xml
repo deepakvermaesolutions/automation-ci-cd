@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite thread-count="3" parallel="methods" name="Failed suite [BusinessNext]" guice-stage="DEVELOPMENT">
+  <test thread-count="3" parallel="methods" name="Regression(failed)">
+    <classes>
+      <class name="tests.LeadJourneyTest">
+        <methods>
+          <include name="setup"/>
+          <include name="tearDown"/>
+          <include name="leadTest" invocation-numbers="0"/>
+        </methods>
+      </class> <!-- tests.LeadJourneyTest -->
+    </classes>
+  </test> <!-- Regression(failed) -->
+</suite> <!-- Failed suite [BusinessNext] -->

@@ -1,0 +1,11 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="BusinessNext" verbose="2">
+    <listeners>
+        <listener class-name="utils.ExtentListener"/>
+    </listeners>
+   <test name="Regression">
+        <classes>
+        <class name="tests.NTBLeadJourneyTest"/>
+        </classes>
+    </test>
+</suite>

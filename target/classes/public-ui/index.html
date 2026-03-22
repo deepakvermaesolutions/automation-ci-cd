@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<head>
+<script>
+if (localStorage.getItem("loggedIn") !== "true") {
+    window.location.replace("login.html");
+}
+</script>
+
+<meta charset="UTF-8" />
+<title>Automation Runner – Material UI</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" />
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+
+/* ⭐ NEW: AI BOX CSS ⭐ */
+.ai-box {
+    margin-top: 25px;
+    padding: 20px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 12px;
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--border);
+}
+
+#aiSteps {
+    width: 100%;
+    height: 90px;
+    padding: 10px;
+    border-radius: 8px;
+    background: var(--panel);
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+
+.airun-btn {
+    background: linear-gradient(135deg, #1e90ff, #007bff);
+    color: #ffffff;
+    border: none;
+    padding: 12px 22px;
+    font-size: 15px;
+    font-weight: 600;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0, 123, 255, 0.35);
+}
+
+.airun-btn:hover {
+    background: linear-gradient(135deg, #007bff, #0056b3);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(0, 123, 255, 0.5);
+}
+
+.airun-btn:active {
+    transform: scale(0.97);
+}
+
+#aiOutput {
+    background: rgba(0,0,0,0.45);
+    padding: 15px;
+    margin-top: 15px;
+    color: #00e676;
+    white-space: pre-wrap;
+    border-radius: 10px;
+    font-size: 14px;
+    display: none;
+}
+.airun-btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+.action-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+
+
+    /* ⭐ NEW: Chart hover pointer ⭐ */
+    #resultChart {
+        cursor: pointer !important;
+    }
+
+    :root {
+        --bg: #0d1117;
+        --panel: rgba(255,255,255,0.07);
+        --panel-blur: blur(12px);
+        --text: #ffffff;
+        --border: rgba(255,255,255,0.16);
+        --primary: #1976d2;
+        --label: #9ab6ff;
+    }
+    [data-theme="light"] {
+        --bg: #eef1f5;
+        --panel: rgba(255,255,255,0.45);
+        --panel-blur: blur(12px);
+        --text: #000000;
+        --border: rgba(0,0,0,0.15);
+        --primary: #1976d2;
+        --label: #2b4a9e;
+    }
+    body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: "Roboto", sans-serif;
+        transition: 0.3s;
+    }
+    #appLogo {
+        position: fixed;
+        top: 18px;
+        left: 25px;
+        height: 55px;
+        z-index: 999;
+        object-fit: contain;
+    }
+    /* ⭐ HEADER RIGHT ACTIONS ⭐ */
+.top-actions {
+    position: fixed;
+    top: 15px;
+    right: 20px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    z-index: 1000;
+}
+
+.theme-toggle {
+    background: var(--primary);
+    color: white;
+    padding: 10px 18px;
+    border-radius: 50px;
+    cursor: pointer;
+    border: none;
+    font-size: 14px;
+    box-shadow: 0px 4px 12px rgba(0,0,0,0.3);
+    transition: 0.25s;
+}
+
+.theme-toggle:hover {
+    transform: scale(1.08);
+}
+
+/* ⭐ HEADER LOGOUT BUTTON ⭐ */
+.header-logout {
+    background: #dc3545;
+    color: white;
+    padding: 10px 18px;
+    border-radius: 50px;
+    font-size: 14px;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0px 4px 12px rgba(0,0,0,0.3);
+    transition: 0.25s;
+    width: auto !important;
+    margin: 0 !important;
+}
+
+.header-logout:hover {
+    transform: scale(1.08);
+    background: #b52a37;
+}
+
+    .theme-toggle:hover { transform: scale(1.08); }
+    .main-wrapper {
+        width: 95%;
+        max-width: 1250px;
+        margin: 80px auto;
+        display: flex;
+        gap: 25px;
+    }
+    .panel {
+        background: var(--panel);
+        padding: 25px;
+        border-radius: 18px;
+        backdrop-filter: var(--panel-blur);
+        border: 1px solid var(--border);
+        box-shadow: 0px 15px 35px rgba(0,0,0,0.35);
+        transition: 0.3s;
+    }
+    .panel:hover {
+        transform: translateY(-4px);
+        box-shadow: 0px 20px 45px rgba(0,0,0,0.45);
+    }
+    .left-panel { flex: 2; }
+    .right-panel { flex: 1; height: fit-content; }
+    h2 {
+        text-align: center;
+        margin-bottom: 20px;
+        color: var(--primary);
+        font-weight: 500;
+        letter-spacing: 1px;
+    }
+    .dropdown-label {
+        display: block;
+        margin: 12px 0 5px;
+        color: var(--label);
+        font-size: 15px;
+        font-weight: 500;
+        letter-spacing: 0.5px;
+    }
+    select {
+        width: 100%;
+        padding: 12px 14px;
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        color: var(--text);
+        font-size: 15px;
+        appearance: none;
+        cursor: pointer;
+        transition: 0.25s;
+        backdrop-filter: blur(5px);
+        margin-bottom: 20px;
+    }
+    select:hover {
+        transform: scale(1.01);
+        border-color: var(--primary);
+    }
+    select {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%23ffffff' width='20' height='20' viewBox='0 0 24 24'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 12px center;
+        background-size: 18px;
+    }
+    button {
+        padding: 15px;
+        background: var(--primary);
+        border: none;
+        color: white;
+        font-size: 17px;
+        width: 250px !important;
+        margin: 20px auto !important;
+        display: block !important;
+        border-radius: 14px !important;
+        cursor: pointer;
+        box-shadow: 0px 8px 15px rgba(0,0,0,0.35);
+        transition: 0.25s;
+    }
+    button:hover:not(:disabled) {
+        transform: translateY(-3px);
+        box-shadow: 0px 12px 25px rgba(0,0,0,0.45);
+    }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    #loader {
+        display: none;
+        margin: 20px auto;
+        border: 5px solid var(--border);
+        border-top: 5px solid var(--primary);
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        animation: spin 0.9s linear infinite;
+    }
+    @keyframes spin { 100% { transform: rotate(360deg); } }
+    #progressBarContainer {
+        width: 100%;
+        background: var(--border);
+        border-radius: 50px;
+        overflow: hidden;
+        height: 12px;
+        margin-top: 20px;
+        display: none;
+    }
+    #progressBar {
+        height: 100%;
+        width: 0%;
+        background: var(--primary);
+        transition: width 0.3s ease;
+    }
+   .info {
+    margin-top: 10px;
+    font-size: 13px;
+    text-align: center;
+    opacity: 0.85;
+    
+}
+
+
+    /* ⭐ NEW: Summary Percentage Styling ⭐ */
+    #summaryPercent {
+        text-align: center;
+        font-size: 22px;
+        font-weight: bold;
+        margin-top: 8px;
+        margin-bottom: 8px;
+        color: var(--primary);
+    }
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(25,118,210, 0.7); }
+    70% { box-shadow: 0 0 0 18px rgba(25,118,210, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(25,118,210, 0); }
+}
+
+.pulse {
+    animation: pulse 1.5s infinite;
+}
+
+.reset-btn {
+    background: linear-gradient(135deg, #ff9800, #f57c00);
+    color: #ffffff;
+    border: none;
+    padding: 15px;
+    font-size: 16px;
+    font-weight: 600;
+    width: 160px !important;
+    border-radius: 14px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(255, 152, 0, 0.45);
+    transition: all 0.3s ease;
+}
+
+.reset-btn:hover {
+    background: linear-gradient(135deg, #f57c00, #ef6c00);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(255, 152, 0, 0.65);
+}
+
+.reset-btn:active {
+    transform: scale(0.96);
+}
+
+/* Dark theme */
+body:not([data-theme="light"]) select option {
+    background-color: #2b2b2b;
+    color: #ffffff;
+}
+
+/* Light theme */
+[data-theme="light"] select option {
+    background-color: #ffffff;
+    color: #000000;
+}
+select {
+    background-color: #3a3f44;
+    color: #ffffff;
+    border: 1px solid #555;
+}
+</style>
+</head>
+
+<body>
+
+<div class="top-actions">
+    <div class="theme-toggle" onclick="toggleTheme()">🌗 Toggle Theme</div>
+    <button class="header-logout" onclick="logout()">🚪 Logout</button>
+</div>
+
+
+<div class="main-wrapper">
+
+    <!-- LEFT PANEL -->
+    <div class="panel left-panel">
+    <h2>Automation Runner</h2>
+
+    <label class="dropdown-label">Please Choose Test Environment</label>
+    <select id="envSelect">
+        <option value="appsa2">APPSA2</option>
+		<option value="appsa">APPSA</option>
+        <option value="appacc">APPACC</option>
+	</select>
+
+    <label class="dropdown-label">Please Choose Test Suite</label>
+    <select id="suiteSelect">
+        <option value="regression">Regression Suite</option>
+        <option value="sanity">Sanity Suite</option>
+        <option value="smoke">Smoke Suite</option>
+        <option value="full">Full Execution</option>
+    </select>
+
+    <!-- RUN BUTTON -->
+	<div style="display:flex; justify-content:center; gap:15px; margin-top:20px;">
+    <button id="runBtn" onclick="runAutomation()">🚀 Run Automation</button>
+    <button class="reset-btn" onclick="confirmReset()">🔄 Reset</button>
+	
+</div>
+    <!-- TIMER JUST BELOW BUTTON -->
+    <div class="info" style="margin-top:10px;">
+        🚀 Start Time: <span id="startTime">--</span><br>
+        ⏱ Running Time: <span id="runTime">00:00:00</span><br>
+        🕒 Last Executed: <span id="lastRun">Never</span>
+    </div>
+
+    <!-- LOADER -->
+   <div id="aiLoader" style="display:none;text-align:center;margin-top:10px;">
+    <div id="loader"></div>
+</div>
+
+    <!-- PROGRESS BAR -->
+    <div id="progressBarContainer">
+        <div id="progressBar"></div>
+    </div>
+
+    <!-- AI BOX (NOW CORRECTLY UNDER AUTOMATION RUNNER) -->
+    <div class="ai-box">
+        <h3>🤖 AI Auto Test Case Generator</h3>
+
+        <textarea id="aiSteps"
+            placeholder="Enter steps like: Login → Customer Search → Click Finish → Checkout">
+        </textarea>
+
+        <button class="airun-btn" id="aiBtn" onclick="generateAITestCase()">
+    🚀 Generate Test Case Using AI
+</button>
+
+
+        <pre id="aiOutput"></pre>
+    </div>
+	<div class="info" id="aiTimerBox" style="display:none;">
+    🤖 AI Start Time: <span id="aiStartTime">--</span><br>
+    ⏳ AI Running Time: <span id="aiRunTime">00:00</span>
+</div>
+</div>
+        <!-- ⭐⭐⭐ END AI BOX ⭐⭐⭐ -->
+
+    <!-- RIGHT PANEL -->
+<div class="panel right-panel">
+    <h2>Execution Summary</h2>
+
+    <!-- ⭐ NEW: SUMMARY PERCENTAGE BOX ⭐ -->
+    <div id="summaryPercent">-- %</div>
+
+    <div id="noDataBox" style="
+        text-align:center;
+        padding:40px;
+        color:#7a7a7a;
+        font-size:20px;
+        opacity:0.7;
+    ">
+        📝 No Execution Data Yet <br>
+        <span style="font-size:14px;">Run automation to see results</span>
+    </div>
+
+    <canvas id="resultChart" style="display:none;"></canvas>
+</div>
+
+
+<script>
+let chart;
+let passCount = 0;
+let failCount = 0;
+let timerInterval;
+let secondsElapsed = 0;
+let aiTimerInterval;
+let aiSeconds = 0;
+
+function toggleTheme() {
+    let current = document.body.getAttribute("data-theme");
+    document.body.setAttribute("data-theme", current === "light" ? "dark" : "light");
+}
+
+function startTimer() {
+    secondsElapsed = 0;
+    clearInterval(timerInterval);
+    document.getElementById("startTime").innerText = new Date().toLocaleTimeString();
+
+    timerInterval = setInterval(() => {
+        secondsElapsed++;
+        let hh = String(Math.floor(secondsElapsed / 3600)).padStart(2, "0");
+        let mm = String(Math.floor((secondsElapsed % 3600) / 60)).padStart(2, "0");
+        let ss = String(secondsElapsed % 60).padStart(2, "0");
+        document.getElementById("runTime").innerText = `${hh}:${mm}:${ss}`;
+    }, 1000);
+}
+
+function stopTimer() {
+    clearInterval(timerInterval);
+    document.getElementById("lastRun").innerText = new Date().toLocaleString();
+}
+
+function showChart() {
+    document.getElementById("noDataBox").style.display = "none";
+    document.getElementById("resultChart").style.display = "block";
+}
+
+function updateChart() {
+
+    showChart();
+
+    /* ⭐⭐ Calculate Percentage ⭐⭐ */
+    let total = passCount + failCount;
+    let percent = total ? Math.round((passCount / total) * 100) : 0;
+    document.getElementById("summaryPercent").innerText = percent + "% Passed";
+
+    if (chart) chart.destroy();
+
+    chart = new Chart(document.getElementById("resultChart"), {
+        type: "doughnut",
+        data: {
+    labels: ["Passed", "Failed"],   // ⭐ ADDED LABELS ⭐
+    datasets: [{
+        data: [passCount, failCount],
+        backgroundColor: ["#4caf50", "#f44336"],
+        borderWidth: 0
+    }]
+},
+
+        options: { 
+            responsive: true,
+     plugins: {
+    tooltip: {
+        callbacks: {
+            label: function (tooltipItem) {
+                let label = tooltipItem.label;
+                let value = tooltipItem.raw;
+                return `${label}: ${value}`;
+            }
+        },
+        backgroundColor: "rgba(0,0,0,0.8)",
+        titleColor: "#fff",
+        bodyColor: "#fff",
+        padding: 10,
+        borderWidth: 0,
+        displayColors: false
+    },
+
+    /* ⭐ NEW: Legend Text Colors ⭐ */
+    legend: {
+        labels: {
+            generateLabels: function (chart) {
+                const labels = Chart.overrides.doughnut.plugins.legend.labels.generateLabels(chart);
+
+                labels.forEach(label => {
+                    if (label.text === "Passed") {
+                        label.fillStyle = "#4caf50";    // block color
+                        label.strokeStyle = "#4caf50";
+                        label.fontColor = "#4caf50";     // ⭐ text color
+                    } 
+                    else if (label.text === "Failed") {
+                        label.fillStyle = "#f44336";
+                        label.strokeStyle = "#f44336";
+                        label.fontColor = "#f44336";
+                    }
+                });
+
+                return labels;
+            },
+            color: (ctx) => {
+                let txt = ctx.text;
+                if (txt === "Passed") return "#4caf50";
+                if (txt === "Failed") return "#f44336";
+                return "#fff";
+            }
+        }
+    }
+},
+            
+			
+			onClick: function(evt, elements) {
+                if (elements.length > 0) {
+                    window.open("http://localhost:8080/AutomationReport.html", "_blank");
+                }
+            },
+
+            onHover: (evt, item) => {
+                evt.native.target.style.cursor = item.length ? "pointer" : "default";
+            }
+        }
+    });
+}
+
+function runAutomation() {
+
+    document.getElementById("noDataBox").style.display = "none";
+    document.getElementById("resultChart").style.display = "block";
+
+    const btn = document.getElementById("runBtn");
+    const loader = document.getElementById("loader");
+    const barContainer = document.getElementById("progressBarContainer");
+    const bar = document.getElementById("progressBar");
+    const suite = document.getElementById("suiteSelect").value;
+    const env = document.getElementById("envSelect").value;
+
+    btn.disabled = true;
+    loader.style.display = "block";
+    barContainer.style.display = "block";
+    bar.style.width = "0%";
+
+    passCount = 0;
+    failCount = 0;
+
+    updateChart();
+    startTimer();
+
+    let progress = 0;
+    let progressInterval = setInterval(() => {
+        if (progress < 90) {
+            progress += Math.random() * 10;
+            bar.style.width = progress + "%";
+        }
+    }, 500);
+
+    fetch(`/runTests?suite=${suite}&env=${env}`, { method: "POST" })
+        .then(res => res.json())
+        .then(data => {
+            passCount = data.pass;
+            failCount = data.fail;
+
+            updateChart();
+            stopTimer();
+
+            bar.style.width = "100%";
+            clearInterval(progressInterval);
+
+            setTimeout(() => {
+                loader.style.display = "none";
+                btn.disabled = false;
+            }, 500);
+			
+			btn.classList.add("pulse");   // START pulse
+        }
+		
+		)
+        .catch(() => {
+            bar.style.width = "100%";
+            loader.style.display = "none";
+            btn.disabled = false;
+            stopTimer();
+			btn.classList.remove("pulse");  // STOP pulse
+        });
+}
+
+/* ⭐⭐⭐ NEW: AI Test Case API CALL ⭐⭐⭐ */
+function generateAITestCase() {
+
+    const steps = document.getElementById("aiSteps").value;
+    const aiBtn = document.getElementById("aiBtn");
+
+    if (!steps.trim()) {
+        alert("Please enter steps first!");
+        return;
+    }
+
+    aiBtn.disabled = true;
+    aiBtn.classList.add("pulse");   // ✅ START PULSE
+    document.getElementById("aiLoader").style.display = "block";
+    document.getElementById("aiOutput").style.display = "block";
+    document.getElementById("aiOutput").textContent =
+        "⏳ Generating test case using AI...";
+
+    startAITimer();
+
+    fetch("http://localhost:8080/generateTestCase", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ steps: steps })
+    })
+    .then(res => res.json())
+    .then(data => {
+        stopAITimer();
+        aiBtn.disabled = false;
+        aiBtn.classList.remove("pulse");   // 🛑 STOP PULSE
+        document.getElementById("aiLoader").style.display = "none";
+
+        if (data.status === "success") {
+            document.getElementById("aiOutput").textContent = data.code;
+        } else {
+            document.getElementById("aiOutput").textContent =
+                "❌ " + data.message;
+        }
+    })
+    .catch(err => {
+        stopAITimer();
+        aiBtn.disabled = false;
+        aiBtn.classList.remove("pulse");   // 🛑 STOP PULSE
+        document.getElementById("aiLoader").style.display = "none";
+        document.getElementById("aiOutput").textContent =
+            "❌ Error: " + err;
+    });
+}
+
+
+
+function startAITimer() {
+    aiSeconds = 0;
+    document.getElementById("aiTimerBox").style.display = "block";
+    document.getElementById("aiStartTime").innerText = new Date().toLocaleTimeString();
+
+    aiTimerInterval = setInterval(() => {
+        aiSeconds++;
+        let mm = String(Math.floor(aiSeconds / 60)).padStart(2, "0");
+        let ss = String(aiSeconds % 60).padStart(2, "0");
+        document.getElementById("aiRunTime").innerText = `${mm}:${ss}`;
+    }, 1000);
+}
+
+function stopAITimer() {
+    clearInterval(aiTimerInterval);
+}
+
+
+function confirmReset() {
+    const confirmAction = confirm(
+        "⚠️ Are you sure?\n\nThis will reset the page and clear all data."
+    );
+
+    if (confirmAction) {
+        resetPage();
+    }
+}
+
+function resetPage() {
+    window.location.reload();
+}
+</script>
+<script>
+function logout() {
+    localStorage.removeItem("loggedIn");
+    window.location.replace("login.html");
+}
+</script>
+</body>
+<img src="logo.png" id="appLogo">
+</html>
