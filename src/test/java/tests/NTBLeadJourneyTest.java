@@ -13,7 +13,7 @@ import utils.RandomUtil;
 import dataprovider.DataProviderUtil;
 
 public class NTBLeadJourneyTest extends BaseTest {
-	// STEP 1 → Login Method
+	// STEP 1 → Login method
 	@Test(dataProvider = "LoginData", dataProviderClass = DataProviderUtil.class)
 	public void leadTest(String user, String pass) throws InterruptedException {
 
@@ -22,7 +22,7 @@ public class NTBLeadJourneyTest extends BaseTest {
 	   //Login method call
 		page.login(user, pass);
 
-		
+		Thread.sleep(3000);
 		//Dashboard method call
 		DashboardPage dp = new DashboardPage(driver);
 		dp.gotoLeads(); 
