@@ -23,7 +23,7 @@ public class NTBLeadJourneyTest extends BaseTest {
 		page.login(user, pass);
 
 		Thread.sleep(3000);
-		//Dashboard method call
+		//Dashboard method call hkhh
 		DashboardPage dp = new DashboardPage(driver);
 		dp.gotoLeads(); 
 		Thread.sleep(3000);
